@@ -5904,3 +5904,727 @@ body.home-page .hero-wave {
 .url-tag {
     transition: transform 0.25s ease;
 }
+
+
+
+
+
+
+
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   FLOATING GLASS PEDESTAL HOBBY SHOWCASE
+   Harmonized with Signature Royal Blue, Sky Cyan & Hero Palette
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.pedestal-showcase-section {
+    max-width: 1240px;
+    margin: 80px auto 100px;
+    padding: 0 4%;
+}
+
+.pedestal-section-header {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 36px;
+}
+
+.pedestal-section-header .hub-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1D4ED8;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+}
+
+.pedestal-section-header .section-heading {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.pedestal-section-header .section-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Container in Hero Royal Blue Gradient */
+.pedestal-container {
+    background: var(--gradient-hero);
+    border-radius: 32px;
+    padding: 56px 48px;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    box-shadow: var(--shadow-hero);
+}
+
+/* Subtle blueprint grid in background matching hero */
+.pedestal-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Ambient Radial Glow */
+.pedestal-container::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 15%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(255, 255, 255, 0.12) 50%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Left Column: Glass Shelves */
+.pedestal-shelves-col {
+    flex: 1.25;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    position: relative;
+    z-index: 1;
+}
+
+.glass-shelf-podium {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.shelf-cards-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: -18px;
+    position: relative;
+    z-index: 2;
+    padding: 0 10px;
+}
+
+.shelf-card-item {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0B192C;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
+    aspect-ratio: 9 / 14;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+    cursor: pointer;
+}
+
+.shelf-card-item:hover {
+    transform: translateY(-16px) scale(1.05);
+    box-shadow: 0 22px 42px rgba(0, 0, 0, 0.6), 0 0 26px rgba(56, 189, 248, 0.6);
+    border-color: #38BDF8;
+    z-index: 5;
+}
+
+.scard-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.scard-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.shelf-card-item:hover .scard-frame img {
+    transform: scale(1.08);
+}
+
+.scard-badge {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: rgba(15, 42, 92, 0.88);
+    backdrop-filter: blur(6px);
+    padding: 4px 8px;
+    border-radius: var(--radius-pill);
+    text-align: center;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Glass Shelf Lip / Rail (Capsule Tray in Translucent Frosted Glass) */
+.glass-shelf-rail {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 9999px;
+    padding: 10px 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(15, 42, 92, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    text-align: center;
+    position: relative;
+    z-index: 3;
+}
+
+.rail-glow-text {
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: #F0F9FF;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+/* Right Column: Information */
+.pedestal-info-col {
+    flex: 0.95;
+    position: relative;
+    z-index: 1;
+}
+
+.pedestal-tag {
+    display: inline-block;
+    color: #38BDF8;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.pedestal-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+    margin-bottom: 18px;
+}
+
+.pedestal-desc {
+    color: #E2E8F0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 26px;
+}
+
+.pedestal-action-row {
+    margin-bottom: 34px;
+}
+
+.pedestal-see-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #F1F5F9;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.pedestal-see-all span:last-child {
+    transition: transform 0.25s ease;
+}
+
+.pedestal-see-all:hover {
+    color: #FFFFFF;
+    text-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.pedestal-see-all:hover span:last-child {
+    transform: translateX(6px);
+}
+
+/* Profile Pill Badge (Matching User Reference) */
+.pedestal-profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    padding: 8px 18px 8px 10px;
+    border-radius: var(--radius-pill);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 24px rgba(15, 42, 92, 0.35);
+}
+
+.pill-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #38BDF8;
+    background: #0F172A;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.pill-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pill-meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.pill-name {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: -0.2px;
+}
+
+.pill-sub {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    letter-spacing: 0.2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .pedestal-container {
+        flex-direction: column-reverse;
+        padding: 40px 28px;
+        gap: 40px;
+    }
+
+    .pedestal-shelves-col {
+        width: 100%;
+    }
+
+    .pedestal-info-col {
+        width: 100%;
+        text-align: center;
+    }
+
+    .pedestal-title {
+        font-size: 2.1rem;
+    }
+
+    .pedestal-action-row {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .shelf-cards-track {
+        gap: 10px;
+    }
+
+    .scard-badge {
+        font-size: 0.6rem;
+        padding: 2px 4px;
+    }
+
+    .pedestal-title {
+        font-size: 1.75rem;
+    }
+}
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INTERACTIVE HOBBY DETAIL MODAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.hobby-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 25, 47, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hobby-modal-backdrop.active {
+    display: flex;
+    opacity: 1;
+}
+
+.hobby-modal-dialog {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 960px;
+    max-height: 90vh;
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalPopUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPopUp {
+    from {
+        transform: scale(0.92) translateY(24px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.hobby-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px 32px 18px;
+    border-bottom: 1.5px solid #F1F5F9;
+    position: relative;
+    background: #FFFFFF;
+}
+
+.hmodal-meta .hmodal-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--blue);
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.hmodal-meta .hmodal-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.4px;
+    margin-bottom: 4px;
+}
+
+.hmodal-meta .hmodal-sub {
+    font-size: 0.88rem;
+    color: #64748B;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.hobby-modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    color: #64748B;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.hobby-modal-close:hover {
+    background: #EF4444;
+    color: #FFFFFF;
+    border-color: #EF4444;
+    transform: rotate(90deg);
+}
+
+/* Tabs Navigation */
+.hobby-tabs-nav {
+    display: flex;
+    gap: 10px;
+    padding: 16px 32px;
+    background: #F8FAFC;
+    border-bottom: 1.5px solid #E2E8F0;
+    overflow-x: auto;
+}
+
+.htab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    padding: 10px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.htab-btn:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: var(--blue);
+}
+
+.htab-btn.active {
+    background: var(--blue);
+    color: #FFFFFF;
+    border-color: var(--blue);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+}
+
+/* Modal Body */
+.hobby-modal-body {
+    padding: 24px 32px;
+    overflow-y: auto;
+    max-height: calc(90vh - 180px);
+}
+
+.hobby-pane {
+    display: none;
+    animation: hPaneFadeIn 0.3s ease;
+}
+
+.hobby-pane.active {
+    display: block;
+}
+
+@keyframes hPaneFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stat Summary Bar */
+.hobby-stat-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.hstat-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hstat-card.badge-highlight {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+.hstat-lbl {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #64748B;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+}
+
+.hstat-val {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #0F172A;
+}
+
+.badge-highlight .hstat-val {
+    color: var(--blue);
+}
+
+/* Gallery Grid */
+.hobby-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.hphoto-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid #E2E8F0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hphoto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.12);
+    border-color: #93C5FD;
+}
+
+.hphoto-imgbox {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #0F172A;
+}
+
+.hphoto-imgbox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.hphoto-card:hover .hphoto-imgbox img {
+    transform: scale(1.06);
+}
+
+.hphoto-step-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(4px);
+    color: #FFFFFF;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hphoto-desc {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.hphoto-desc h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #0F172A;
+    margin: 0 0 6px;
+    line-height: 1.3;
+}
+
+.hphoto-desc p {
+    font-size: 0.82rem;
+    color: #64748B;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hobby-photo-grid {
+        grid-template-columns: 1fr;
+    }
+    .hobby-modal-header,
+    .hobby-tabs-nav,
+    .hobby-modal-body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+
+/* Mountain Sub-Tabs Navigation inside Hiking Modal */
+.mountain-subtabs-nav {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 4px 14px;
+    margin-bottom: 20px;
+    border-bottom: 1.5px solid #F1F5F9;
+}
+
+.mountain-subtabs-nav::-webkit-scrollbar {
+    height: 4px;
+}
+
+.mountain-subtabs-nav::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+
+.msubtab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.msubtab-btn:hover {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: var(--blue);
+    transform: translateY(-2px);
+}
+
+.msubtab-btn.active {
+    background: #EFF6FF;
+    border-color: var(--blue);
+    color: var(--blue);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.16);
+}
+
+.msubtab-btn .ms-badge {
+    font-size: 0.68rem;
+    font-weight: 800;
+    background: rgba(0, 0, 0, 0.06);
+    color: #64748B;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+}
+
+.msubtab-btn.active .ms-badge {
+    background: var(--blue);
+    color: #FFFFFF;
+}
+
+.mountain-content-pane {
+    animation: hPaneFadeIn 0.3s ease;
+}

@@ -1343,3 +1343,89 @@
     initIntroSplash();
 
 })();
+
+    
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   INTERACTIVE HOBBY DETAIL MODAL (GLOBAL & FAIL-SAFE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+window.openHobbyModal = function(tabKey) {
+    var modal = document.getElementById('hobbyDetailModal');
+    if (!modal) return;
+    tabKey = tabKey || 'hiking';
+
+    var tabBtns = document.querySelectorAll('.hobby-tabs-nav .htab-btn');
+    var panes = document.querySelectorAll('.hobby-modal-body .hobby-pane');
+
+    tabBtns.forEach(function(btn) {
+        if (btn.getAttribute('data-tab') === tabKey) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+
+    panes.forEach(function(pane) {
+        if (pane.id === 'pane-' + tabKey) {
+            pane.classList.add('active');
+            pane.style.display = 'block';
+        } else {
+            pane.classList.remove('active');
+            pane.style.display = 'none';
+        }
+    });
+
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    modal.style.display = 'flex';
+    modal.style.opacity = '1';
+    document.body.style.overflow = 'hidden';
+};
+
+window.closeHobbyModal = function() {
+    var modal = document.getElementById('hobbyDetailModal');
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.style.display = 'none';
+    modal.style.opacity = '0';
+    document.body.style.overflow = '';
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    var modal = document.getElementById('hobbyDetailModal');
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) window.closeHobbyModal();
+        });
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            window.closeHobbyModal();
+        }
+    });
+});
+
+
+window.selectMountainSubTab = function(mountainKey) {
+    var btns = document.querySelectorAll('.mountain-subtabs-nav .msubtab-btn');
+    var panes = document.querySelectorAll('.mountain-content-pane');
+
+    btns.forEach(function(btn) {
+        if (btn.getAttribute('data-mountain') === mountainKey) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
+
+    panes.forEach(function(pane) {
+        if (pane.id === 'mt-pane-' + mountainKey) {
+            pane.classList.add('active');
+            pane.style.display = 'block';
+        } else {
+            pane.classList.remove('active');
+            pane.style.display = 'none';
+        }
+    });
+};
