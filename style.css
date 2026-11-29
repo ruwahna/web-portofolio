@@ -5532,3 +5532,375 @@ body.home-page .hero-wave {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ==========================================================================
+   INTERACTIVE LIVING SHOWCASE & DYNAMIC MOTION SUITE (about.html)
+   ========================================================================== */
+
+/* 1. Phone 3D Perspective & Floating Motion */
+.phone-mockup-wrapper {
+    perspective: 1200px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    padding: 10px 0;
+}
+
+.phone-device {
+    background: #ffffff;
+    border-radius: 36px;
+    border: 5px solid #1E293B;
+    box-shadow: 0 18px 46px rgba(15, 42, 92, 0.18), 0 0 24px rgba(37, 99, 235, 0.12);
+    overflow: hidden;
+    max-width: 285px;
+    width: 100%;
+    transform-style: preserve-3d;
+    animation: phoneFloat 6s ease-in-out infinite;
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+@keyframes phoneFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        box-shadow: 0 18px 46px rgba(15, 42, 92, 0.18), 0 0 24px rgba(37, 99, 235, 0.12);
+    }
+    50% {
+        transform: translateY(-9px) rotate(0.8deg);
+        box-shadow: 0 30px 64px rgba(15, 42, 92, 0.26), 0 0 32px rgba(37, 99, 235, 0.22);
+    }
+}
+
+.phone-mockup-wrapper:hover .phone-device {
+    animation-play-state: paused;
+}
+
+/* 2. Dynamic Island Living Pulse */
+.phone-dynamic-island {
+    position: relative;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+}
+
+.phone-dynamic-island:hover {
+    transform: scaleX(1.12) scaleY(1.06);
+    box-shadow: 0 0 16px rgba(0, 213, 255, 0.6);
+}
+
+.camera-lens {
+    position: relative;
+}
+
+.camera-lens::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 213, 255, 0.85);
+    animation: lensPulse 2.6s infinite;
+}
+
+@keyframes lensPulse {
+    0% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 0; }
+}
+
+/* 3. Story Rings Rotating Gradient */
+.story-item {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.story-item:hover {
+    transform: translateY(-4px) scale(1.12);
+}
+
+.story-ring.ig-ring {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    background-size: 200% 200%;
+    animation: gradientCycle 3.5s linear infinite;
+}
+
+.story-ring.in-ring {
+    background: linear-gradient(135deg, #0A66C2 0%, #60A5FA 100%);
+}
+
+.story-ring.gh-ring {
+    background: linear-gradient(135deg, #181717 0%, #475569 100%);
+}
+
+.story-ring.wa-ring {
+    background: linear-gradient(135deg, #25D366 0%, #10B981 100%);
+}
+
+@keyframes gradientCycle {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 4. Glossy Sheen Sweep across Featured Banner */
+.app-hero-banner {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.app-hero-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+.app-hero-banner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -130%;
+    width: 60%;
+    height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: rotate(25deg);
+    animation: glossSweep 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+@keyframes glossSweep {
+    0%, 65% { left: -130%; }
+    100% { left: 230%; }
+}
+
+/* 5. Heart Pop & Product Card Lift */
+.app-product-card {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.app-product-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 18px rgba(15, 42, 92, 0.14);
+}
+
+.like-heart {
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: inline-block;
+}
+
+.like-heart:hover {
+    transform: scale(1.35);
+}
+
+.like-heart.pop-anim {
+    animation: heartPop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heartPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.55); }
+    100% { transform: scale(1.2); }
+}
+
+/* 6. Tool Icons Interactive Spring Physics & Signatures */
+.tool-icon-item {
+    cursor: pointer !important;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.25s ease, background 0.25s ease;
+    will-change: transform;
+    position: relative;
+}
+
+.tool-icon-item:hover {
+    transform: translateY(-8px) scale(1.08);
+    z-index: 10;
+}
+
+.tool-icon-item.active {
+    transform: translateY(-5px) scale(1.05);
+    border-color: #2563EB !important;
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22), 0 0 0 2.5px rgba(37, 99, 235, 0.2) !important;
+    background: #EFF6FF !important;
+}
+
+/* Tool Signature Glows */
+.tool-icon-item[data-tool="javascript"]:hover, .tool-icon-item[data-tool="javascript"].active {
+    border-color: #F7DF1E !important;
+    box-shadow: 0 12px 26px rgba(247, 223, 30, 0.4), 0 0 0 2px rgba(247, 223, 30, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="react"]:hover, .tool-icon-item[data-tool="react"].active {
+    border-color: #61DAFB !important;
+    box-shadow: 0 12px 26px rgba(97, 218, 251, 0.45), 0 0 0 2px rgba(97, 218, 251, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="nodejs"]:hover, .tool-icon-item[data-tool="nodejs"].active {
+    border-color: #68A063 !important;
+    box-shadow: 0 12px 26px rgba(104, 160, 99, 0.4), 0 0 0 2px rgba(104, 160, 99, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="python"]:hover, .tool-icon-item[data-tool="python"].active {
+    border-color: #3776AB !important;
+    box-shadow: 0 12px 26px rgba(55, 118, 171, 0.4), 0 0 0 2px rgba(255, 212, 56, 0.3) !important;
+}
+
+.tool-icon-item[data-tool="postgresql"]:hover, .tool-icon-item[data-tool="postgresql"].active {
+    border-color: #336791 !important;
+    box-shadow: 0 12px 26px rgba(51, 103, 145, 0.4), 0 0 0 2px rgba(96, 165, 250, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="supabase"]:hover, .tool-icon-item[data-tool="supabase"].active {
+    border-color: #3ECF8E !important;
+    box-shadow: 0 12px 26px rgba(62, 207, 142, 0.4), 0 0 0 2px rgba(62, 207, 142, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="xampp"]:hover, .tool-icon-item[data-tool="xampp"].active {
+    border-color: #FB923C !important;
+    box-shadow: 0 12px 26px rgba(251, 146, 60, 0.4), 0 0 0 2px rgba(251, 146, 60, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="github"]:hover, .tool-icon-item[data-tool="github"].active {
+    border-color: #1E293B !important;
+    box-shadow: 0 12px 26px rgba(30, 41, 59, 0.35), 0 0 0 2px rgba(30, 41, 59, 0.2) !important;
+}
+
+.tool-icon-item[data-tool="html5"]:hover, .tool-icon-item[data-tool="html5"].active {
+    border-color: #FF5722 !important;
+    box-shadow: 0 12px 26px rgba(255, 87, 34, 0.4), 0 0 0 2px rgba(255, 87, 34, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="vscode"]:hover, .tool-icon-item[data-tool="vscode"].active {
+    border-color: #007ACC !important;
+    box-shadow: 0 12px 26px rgba(0, 122, 204, 0.4), 0 0 0 2px rgba(0, 210, 255, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="figma"]:hover, .tool-icon-item[data-tool="figma"].active {
+    border-color: #A259FF !important;
+    box-shadow: 0 12px 26px rgba(162, 89, 255, 0.4), 0 0 0 2px rgba(26, 188, 254, 0.3) !important;
+}
+
+.tool-icon-item[data-tool="canva"]:hover, .tool-icon-item[data-tool="canva"].active {
+    border-color: #00C4CC !important;
+    box-shadow: 0 12px 26px rgba(0, 196, 204, 0.4), 0 0 0 2px rgba(0, 196, 204, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="photoshop"]:hover, .tool-icon-item[data-tool="photoshop"].active {
+    border-color: #31A8FF !important;
+    box-shadow: 0 12px 28px rgba(49, 168, 255, 0.45), 0 0 0 2.5px rgba(49, 168, 255, 0.3) !important;
+}
+
+.tool-icon-item[data-tool="lightroom"]:hover, .tool-icon-item[data-tool="lightroom"].active {
+    border-color: #31A8FF !important;
+    box-shadow: 0 12px 26px rgba(49, 168, 255, 0.4), 0 0 0 2px rgba(49, 168, 255, 0.25) !important;
+}
+
+.tool-icon-item[data-tool="capcut"]:hover, .tool-icon-item[data-tool="capcut"].active {
+    border-color: #0F172A !important;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.3), 0 0 0 2px rgba(15, 23, 42, 0.15) !important;
+}
+
+/* 7. Live Interactive Tool Inspector HUD */
+.tool-live-inspector {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F0F7FF 0%, #FAF5FF 100%);
+    border: 1.5px solid #BFDBFE;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.inspector-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+}
+
+.inspector-pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #2563EB;
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+    animation: dotPulse 1.8s infinite;
+}
+
+@keyframes dotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+    70% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.inspector-tool-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.2px;
+}
+
+.inspector-tool-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    border: 1px solid #BFDBFE;
+}
+
+.inspector-desc {
+    font-size: 0.85rem;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* 8. Radar Beacon on Active Workflow */
+.workflow-status-dot {
+    position: relative;
+}
+
+.workflow-status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    background: #10B981;
+    animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes radarPing {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(3.2); opacity: 0; }
+}
+
+.wf-chip {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    cursor: default;
+}
+
+.wf-chip:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* 9. Top URL Capsule Bounce */
+.search-url-capsule {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.search-url-capsule:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.14);
+    border-color: #2563EB;
+}
+
+.search-url-capsule:hover .url-tag {
+    transform: translateX(4px);
+}
+
+.url-tag {
+    transition: transform 0.25s ease;
+}

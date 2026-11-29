@@ -1,0 +1,7 @@
+# Ignore all assets folder (photos, certificates, CV, graphics)
+assets/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.tmp

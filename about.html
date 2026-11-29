@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me - Indah</title>
-    <link rel="stylesheet" href="style.css?v=55">
+    <link rel="stylesheet" href="style.css?v=60">
 </head>
 <body class="about-page">
     <nav>
@@ -104,7 +104,7 @@
 
                 <div class="hero-actions" style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 24px;">
                     <a href="contact.html" class="btn btn-primary">Get In Touch &rarr;</a>
-                    <a href="assets/CV_Indah_Ruwahna_Official.png?v=3" download="CV_Indah_Ruwahna_Official.png" target="_blank" class="btn btn-cv">
+                    <a href="assets/CV_Indah_Ruwahna_Official.pdf" download="CV_Indah_Ruwahna_Anugraheni.pdf" target="_blank" class="btn btn-cv">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                             <polyline points="7 10 12 15 17 10"/>
@@ -320,67 +320,79 @@
                         </div>
 
                         <!-- Clean Interactive 5-Column Tools Grid -->
-                        <div class="tools-grid-display">
-                            <div class="tool-icon-item" data-category="coding">
+                        <div class="tools-grid-display" id="toolsGridDisplay">
+                            <div class="tool-icon-item" data-category="coding" data-tool="javascript" style="--i:1;">
                                 <div class="app-icon-box js-bg"><span class="js-letter">JS</span></div>
                                 <span class="tool-label">JavaScript</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="react" style="--i:2;">
                                 <div class="app-icon-box react-bg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#61dafb" stroke-width="2"><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.5" fill="#61dafb"/></svg></div>
                                 <span class="tool-label">React</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="nodejs" style="--i:3;">
                                 <div class="app-icon-box node-card-bg"><span class="tech-badge-txt green-txt">JS</span></div>
                                 <span class="tool-label">Node.js</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="python" style="--i:4;">
                                 <div class="app-icon-box python-bg"><span class="py-letter">Py</span></div>
                                 <span class="tool-label">Python</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="postgresql" style="--i:5;">
                                 <div class="app-icon-box postgres-card-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg></div>
                                 <span class="tool-label">PostgreSQL</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="supabase" style="--i:6;">
                                 <div class="app-icon-box supabase-card-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
                                 <span class="tool-label">Supabase</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="xampp" style="--i:7;">
                                 <div class="app-icon-box xampp-card-bg"><span class="tech-badge-txt orange-txt">X</span></div>
                                 <span class="tool-label">XAMPP</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="github" style="--i:8;">
                                 <div class="app-icon-box github-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></div>
                                 <span class="tool-label">Git/GitHub</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="html5" style="--i:9;">
                                 <div class="app-icon-box html-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5722" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
                                 <span class="tool-label">HTML5/CSS</span>
                             </div>
-                            <div class="tool-icon-item" data-category="coding">
+                            <div class="tool-icon-item" data-category="coding" data-tool="vscode" style="--i:10;">
                                 <div class="app-icon-box vscode-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00d2ff" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
                                 <span class="tool-label">VS Code</span>
                             </div>
-                            <div class="tool-icon-item" data-category="design">
+                            <div class="tool-icon-item" data-category="design" data-tool="figma" style="--i:11;">
                                 <div class="app-icon-box figma-bg"><svg width="20" height="28" viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38H19V28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg></div>
                                 <span class="tool-label">Figma</span>
                             </div>
-                            <div class="tool-icon-item" data-category="design">
+                            <div class="tool-icon-item" data-category="design" data-tool="canva" style="--i:12;">
                                 <div class="app-icon-box canva-bg"><span class="canva-letter">Canva</span></div>
                                 <span class="tool-label">Canva</span>
                             </div>
-                            <div class="tool-icon-item" data-category="design">
+                            <div class="tool-icon-item active" data-category="design" data-tool="photoshop" style="--i:13;">
                                 <div class="app-icon-box ps-bg"><span class="adobe-letter ps-color">Ps</span></div>
                                 <span class="tool-label">Photoshop</span>
                             </div>
-                            <div class="tool-icon-item" data-category="design">
+                            <div class="tool-icon-item" data-category="design" data-tool="lightroom" style="--i:14;">
                                 <div class="app-icon-box lr-bg"><span class="adobe-letter">Lr</span></div>
                                 <span class="tool-label">Lightroom</span>
                             </div>
-                            <div class="tool-icon-item" data-category="design">
+                            <div class="tool-icon-item" data-category="design" data-tool="capcut" style="--i:15;">
                                 <div class="app-icon-box capcut-bg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
                                 <span class="tool-label">CapCut</span>
                             </div>
+                        </div>
+
+                        <!-- Interactive Tool Live Preview HUD Inspector -->
+                        <div class="tool-live-inspector" id="toolLiveInspector">
+                            <div class="inspector-badge-wrap">
+                                <span class="inspector-pulse-dot"></span>
+                                <span class="inspector-tool-name" id="inspectorToolName">Adobe Photoshop</span>
+                                <span class="inspector-tool-category" id="inspectorToolCategory">UI/UX &amp; Media</span>
+                            </div>
+                            <p class="inspector-desc" id="inspectorToolDesc">
+                                Desain visual, manipulasi aset grafis, retouching foto, dan perancangan elemen antarmuka kreatif untuk web.
+                            </p>
                         </div>
 
                         <!-- Sleek HUD Developer Workflow Strip -->
@@ -471,6 +483,6 @@
         </div>
     </section>
 
-    <script src="script.js?v=55"></script>
+    <script src="script.js?v=60"></script>
 </body>
 </html>

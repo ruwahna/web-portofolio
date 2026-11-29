@@ -238,7 +238,7 @@
             var rect = el.getBoundingClientRect();
             var isInViewport = rect.top < (window.innerHeight || document.documentElement.clientHeight) && rect.bottom > 0;
 
-            if (isInViewport || el.closest('nav') || el.closest('.portfolio-tabs') || el.closest('.project-filter-bar')) {
+            if (isInViewport || el.closest('nav') || el.closest('.portfolio-tabs') || el.closest('.project-filter-bar') || el.closest('.article-paper-wrap') || el.closest('.paper-body-card') || el.closest('.project-detail-copy')) {
                 el.style.opacity = '1';
                 el.style.transform = 'translateY(0)';
             } else {
